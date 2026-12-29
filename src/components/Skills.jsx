@@ -5,7 +5,7 @@ const SKILL_GROUPS = [
   },
   {
     label: "AI & Data",
-    skills: ["LLM tool calling", "RAG", "Ollama", "AnythingLLM", "pandas"],
+    skills: ["LLM tool calling", "RAG", "Ollama", "AnythingLLM", "pandas", "PySpark", "Tableau"],
   },
   {
     label: "Frontend",

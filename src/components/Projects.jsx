@@ -2,6 +2,11 @@ import dmHome from "../assets/screenshots/dm-command-center/home.jpg";
 import dmDashboard from "../assets/screenshots/dm-command-center/dashboard.jpg";
 import dmNotes from "../assets/screenshots/dm-command-center/notes.jpg";
 import dmTasks from "../assets/screenshots/dm-command-center/tasks.jpg";
+import playOverview from "../assets/screenshots/google-play/market-overview.png";
+import playDrivers from "../assets/screenshots/google-play/what-drives-success.png";
+import aviationMakes from "../assets/screenshots/aviation/makes_injury_fraction.png";
+import aviationWeather from "../assets/screenshots/aviation/weather.png";
+import aviationPhase from "../assets/screenshots/aviation/phase_of_flight.png";
 
 const PROJECTS = [
   {
@@ -42,6 +47,7 @@ const PROJECTS = [
     name: "DM Command Center",
     github: "https://github.com/Christin115/dm-command-center",
     demo: "https://dm-command-center-five.vercel.app",
+    demoSleeps: true,
     screenshots: [
       { src: dmHome, alt: "DM Command Center home page" },
       { src: dmDashboard, alt: "DM Dashboard showing a list of campaigns" },
@@ -81,6 +87,33 @@ const PROJECTS = [
       "their very first connection.",
   },
   {
+    name: "Google Play Store Market Analysis",
+    github: "https://github.com/Christin115/DS_Course1_PlayStoreSummative",
+    demo: "https://public.tableau.com/app/profile/christin.jordan/viz/GooglePlayStoreMarketAnalysis_17952852211530/MarketOverview",
+    demoLabel: "Live Dashboard",
+    screenshots: [
+      { src: playOverview, alt: "Tableau dashboard page comparing Play Store categories by demand and competition" },
+      { src: playDrivers, alt: "Tableau dashboard page showing what is linked to app installs" },
+    ],
+    description:
+      "A market analysis that answers one business question: which app should a small studio " +
+      "build next? It cleans 10,841 Google Play listings (a 2018 snapshot) down to 9,659 unique " +
+      "apps and presents the findings in an interactive two-page Tableau dashboard. Built as a " +
+      "data science course project.",
+    tags: ["Python", "PySpark", "pandas", "matplotlib", "seaborn", "Tableau", "Jupyter"],
+    features: [
+      "Recommended a free app in Education or Photography: both have a median of 1M installs with far fewer competitors than Games",
+      "Found that free apps have a median of 100K installs against 1K for paid apps, and that the top 1% of apps hold 49% of all installs",
+      "Built the cleaning pipeline in PySpark and pandas, with 14 automated checks that must pass before the data is exported",
+    ],
+    challenge:
+      "The cleaning looked finished until my validation checks failed: one app was neither Free " +
+      "nor Paid. The dataset stores missing values as the text \"NaN\" rather than as real nulls, " +
+      "so the step that filled in missing values skipped right over it. Handling that text " +
+      "explicitly fixed the row, and the checks now stop the notebook before bad data can reach " +
+      "the dashboard.",
+  },
+  {
     name: "Game Ideas",
     github: "https://github.com/Christin115/game-ideas-spring-boot",
     description:
@@ -115,6 +148,31 @@ const PROJECTS = [
       "status to return, not how to parse OpenFoodFacts' response shape or decide whether a " +
       "barcode already exists.",
   },
+  {
+    name: "Aviation Accident Analysis",
+    github: "https://github.com/Christin115/dsc-course0-m8-lab",
+    screenshots: [
+      { src: aviationMakes, alt: "Bar charts of airplane makes with the lowest fatal or serious injury fraction" },
+      { src: aviationWeather, alt: "Bar charts of accident severity in good and poor visibility" },
+      { src: aviationPhase, alt: "Bar charts of accident severity by phase of flight" },
+    ],
+    description:
+      "An analysis of NTSB accident records for an aviation insurer scenario: which airplanes " +
+      "protect the people on board best when an accident happens, and what makes accidents " +
+      "worse? It narrows 88,889 raw records to 61,883 relevant airplane accidents. Built as a " +
+      "data science course project.",
+    tags: ["Python", "pandas", "NumPy", "matplotlib", "seaborn", "Statistics", "Jupyter"],
+    features: [
+      "Gave separate recommendations for small and large airplanes, with sample sizes and 95% confidence intervals behind each comparison",
+      "Found that in small-airplane accidents, 68% of people on board are killed or seriously injured in poor visibility, against 23% in clear conditions",
+      "Standardized inconsistent manufacturer names, including separating 1930s Stearman biplanes from Boeing airliners",
+    ],
+    challenge:
+      "The column that says whether an aircraft is an airplane was blank for about two thirds of " +
+      "the records, so a simple filter would have thrown most of the data away. I filled the gaps " +
+      "using records of the same make and model, and only when at least 90% of the known ones " +
+      "were airplanes. Anything that couldn't be identified confidently was left out.",
+  },
 ];
 
 function Projects() {
@@ -137,7 +195,7 @@ function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Live Demo ↗
+                    {project.demoLabel ?? "Live Demo"} ↗
                   </a>
                 )}
                 <a
@@ -168,7 +226,7 @@ function Projects() {
               </div>
             )}
 
-            {project.demo && (
+            {project.demoSleeps && (
               <p className="project-demo-note">
                 Hosted on a free tier — the backend sleeps after inactivity, so the first load
                 can take ~30–50 seconds to wake up.
